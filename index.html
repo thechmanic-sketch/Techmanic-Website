@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Techmanic Software and Digital Solutions — We build software and digital systems that help businesses generate, automate, and scale revenue.">
+    <meta property="og:title" content="Techmanic | Boost. Expand. Dominate.">
+    <meta property="og:description" content="Premium software and digital solutions agency based in Durban, South Africa.">
+    <title>Techmanic | Boost. Expand. Dominate.</title>
+    <link rel="icon" type="image/png" href="images/Techmanic Logo icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== HERO SLIDER ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--black);
+        }
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            will-change: opacity;
+        }
+        .hero-slide.active {
+            opacity: 1;
+        }
+        .hero-slide img {
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            transform: scale(1.1);
+            will-change: transform;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(0, 255, 136, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(11, 46, 30, 0.6) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.92) 100%);
+            z-index: 1;
+        }
+        #particleCanvas { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 24px;
+        }
+        .hero-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+        }
+        .hero-headline {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+        .hero-headline .highlight {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00cc6a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtext {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.9s;
+        }
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1.1s;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            margin-top: 60px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1.4s;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-number {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        /* Slider dots */
+        .slider-dots {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            display: flex;
+            gap: 10px;
+        }
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .slider-dot.active {
+            background: var(--accent-green);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* ===== CLEAN SCROLL INDICATOR ===== */
+        .hero-scroll {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.8s;
+        }
+        .hero-scroll-text {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .scroll-mouse {
+            width: 22px;
+            height: 36px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+        }
+        .scroll-wheel {
+            width: 3px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 2px;
+            animation: scrollWheel 2s ease-in-out infinite;
+        }
+        @keyframes scrollWheel {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(8px); opacity: 0.3; }
+        }
+
+        /* ===== GRAPHIC OBJECTS ===== */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.4;
+        }
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0,255,136,0.08) 0%, transparent 70%);
+            top: 10%;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+            bottom: 20%;
+            left: -50px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            border: 1px solid rgba(0,255,136,0.1);
+            top: 40%;
+            left: 10%;
+            animation: spin 20s linear infinite;
+        }
+
+        /* ===== CLIENTS MARQUEE ===== */
+        .clients {
+            background: var(--charcoal);
+            padding: 50px 0;
+            overflow: hidden;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .clients-label {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        .marquee {
+            display: flex;
+            gap: 80px;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+        .marquee-item {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+            opacity: 0.5;
+            transition: var(--transition-smooth);
+        }
+        .marquee-item:hover { opacity: 1; color: var(--accent-green); }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== WHY CHOOSE US WITH IMAGE ===== */
+        .why-us { background: var(--black); position: relative; }
+        .why-us::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,255,136,0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .why-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+        .why-card:hover::before { opacity: 1; }
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 255, 136, 0.15);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .why-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--accent-green-dim);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--accent-green);
+            margin: 0 auto 20px;
+            transition: var(--transition-smooth);
+        }
+        .why-card:hover .why-icon {
+            background: var(--accent-green);
+            color: var(--black);
+            transform: scale(1.1);
+        }
+        .why-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .why-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== SERVICES WITH IMAGES ===== */
+        .services-preview { background: var(--charcoal); position: relative; }
+        .services-preview::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, rgba(0,255,136,0.02), transparent);
+            pointer-events: none;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-green), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 255, 136, 0.2);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,255,136,0.06);
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        .service-card:hover .service-image { transform: scale(1.05); }
+        .service-content { padding: 28px 24px; }
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--accent-green-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            margin-bottom: 16px;
+            transition: var(--transition-smooth);
+        }
+        .service-card:hover .service-icon {
+            background: var(--accent-green);
+            color: var(--black);
+        }
+        .service-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .service-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .service-link {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .service-link:hover { gap: 10px; }
+
+        /* ===== SHOWCASE SECTION (NEW) ===== */
+        .showcase {
+            background: var(--black);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .showcase::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,255,136,0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .showcase-images {
+            position: relative;
+            height: 450px;
+        }
+        .showcase-img-main {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: 20px;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .showcase-img-float {
+            position: absolute;
+            width: 50%;
+            height: 45%;
+            object-fit: cover;
+            border-radius: 16px;
+            bottom: 0;
+            right: 0;
+            z-index: 3;
+            border: 3px solid var(--black);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+        .showcase-img-accent {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--accent-green-dim);
+            border-radius: 50%;
+            top: -30px;
+            right: 20%;
+            z-index: 1;
+            opacity: 0.5;
+        }
+        .showcase-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .showcase-content p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .showcase-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--card-border);
+        }
+        .showcase-stat-number {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+        .showcase-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-darker) 100%);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,255,136,0.08) 0%, transparent 70%);
+        }
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,255,136,0.05) 0%, transparent 70%);
+        }
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials { background: var(--black); position: relative; }
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+            opacity: 0.3;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 36px 28px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+        .testimonial-card:hover::before { opacity: 1; }
+        .testimonial-card:hover {
+            border-color: rgba(0, 255, 136, 0.15);
+            transform: translateY(-4px);
+        }
+        .testimonial-stars {
+            color: var(--accent-green);
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-green-dim);
+        }
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== IMAGE GALLERY STRIP (NEW) ===== */
+        .gallery-strip {
+            background: var(--charcoal);
+            padding: 60px 0;
+            overflow: hidden;
+        }
+        .gallery-track {
+            display: flex;
+            gap: 20px;
+            animation: galleryScroll 25s linear infinite;
+            width: max-content;
+        }
+        .gallery-item {
+            width: 300px;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.6) 100%);
+        }
+        @keyframes galleryScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 1024px) {
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .showcase-grid { grid-template-columns: 1fr; gap: 40px; }
+            .showcase-images { height: 350px; }
+        }
+        @media (max-width: 768px) {
+            .hero-stats { gap: 24px; }
+            .hero-stat-number { font-size: 1.6rem; }
+            .why-grid, .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .hero-cta-group { flex-direction: column; width: 100%; }
+            .showcase-images { height: 300px; }
+            .showcase-stats { grid-template-columns: 1fr; }
+            .slider-dots { bottom: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <img src="images/Techmanic Logo white.png" alt="Techmanic" class="loading-logo">
+        <div class="loading-bar"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/Techmanic Logo white.png" alt="Techmanic">
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about/index.html">About</a>
+                <a href="services/index.html">Services</a>
+                <a href="pricing/index.html">Pricing</a>
+                <a href="portfolio/index.html">Portfolio</a>
+                <a href="faq/index.html">FAQ</a>
+                <a href="contact/index.html" class="nav-cta">Get Quote</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about/index.html">About</a>
+        <a href="services/index.html">Services</a>
+        <a href="pricing/index.html">Pricing</a>
+        <a href="portfolio/index.html">Portfolio</a>
+        <a href="faq/index.html">FAQ</a>
+        <a href="contact/index.html" class="nav-cta">Get Quote</a>
+    </div>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero" id="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <img src="images/4_Laptop_mockup_with_website_display.png" alt="Website Design">
+            </div>
+            <div class="hero-slide">
+                <img src="images/6_Ecommerce_Website_UI_Template_Design.png" alt="E-Commerce">
+            </div>
+            <div class="hero-slide">
+                <img src="images/2_Dark_Theme_App_designs_themes_templates.png" alt="App Design">
+            </div>
+            <div class="hero-slide">
+                <img src="images/7_Modern_Analytics_Dashboard_Interface.png" alt="Analytics Dashboard">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+
+        <!-- Floating Graphic Objects -->
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+
+        <canvas id="particleCanvas"></canvas>
+
+        <div class="hero-content">
+            <div class="hero-label">Software & Digital Solutions</div>
+            <h1 class="hero-headline">
+                <span class="highlight">Boost.</span> Expand. <span class="highlight">Dominate.</span>
+            </h1>
+            <p class="hero-subtext">
+                We build software and digital systems that help businesses generate, automate, and scale revenue. From custom development to full-scale digital transformation.
+            </p>
+            <div class="hero-cta-group">
+                <a href="services/index.html" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> View Services
+                </a>
+                <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20get%20a%20quote%20for%20a%20digital%20solution." class="btn btn-secondary" target="_blank">
+                    <i class="fas fa-paper-plane"></i> Get Quote
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">150+</div>
+                    <div class="hero-stat-label">Projects Delivered</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">98%</div>
+                    <div class="hero-stat-label">Client Satisfaction</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">5+</div>
+                    <div class="hero-stat-label">Years Experience</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+            <div class="slider-dot" data-slide="3"></div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="hero-scroll">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span class="hero-scroll-text">Scroll</span>
+        </div>
+    </section>
+
+    <!-- Clients Marquee -->
+    <section class="clients">
+        <div class="clients-label">Trusted by forward-thinking brands</div>
+        <div class="marquee">
+            <div class="marquee-item">LUXE FASHION</div>
+            <div class="marquee-item">NOVA CONSULTING</div>
+            <div class="marquee-item">AFRICAN ESSENCE</div>
+            <div class="marquee-item">FINTRACK</div>
+            <div class="marquee-item">GROWTH CO.</div>
+            <div class="marquee-item">URBAN HOMES</div>
+            <div class="marquee-item">PREMIER HEALTH</div>
+            <div class="marquee-item">DURBAN EATS</div>
+            <div class="marquee-item">LUXE FASHION</div>
+            <div class="marquee-item">NOVA CONSULTING</div>
+            <div class="marquee-item">AFRICAN ESSENCE</div>
+            <div class="marquee-item">FINTRACK</div>
+            <div class="marquee-item">GROWTH CO.</div>
+            <div class="marquee-item">URBAN HOMES</div>
+            <div class="marquee-item">PREMIER HEALTH</div>
+            <div class="marquee-item">DURBAN EATS</div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Why Techmanic</div>
+                <h2 class="section-title">Built for Results</h2>
+                <p class="section-desc">We don't just build websites. We build revenue-generating digital systems.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal reveal-delay-1">
+                    <div class="why-icon"><i class="fas fa-bolt"></i></div>
+                    <h3 class="why-title">Fast Delivery</h3>
+                    <p class="why-desc">Projects delivered on time, every time. No excuses, no delays.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-2">
+                    <div class="why-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="why-title">Conversion Focused</h3>
+                    <p class="why-desc">Every design decision is backed by data and optimized for leads & sales.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-3">
+                    <div class="why-icon"><i class="fas fa-headset"></i></div>
+                    <h3 class="why-title">Real Support</h3>
+                    <p class="why-desc">WhatsApp, email, phone — we respond fast. You're never left hanging.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-4">
+                    <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="why-title">Future Proof</h3>
+                    <p class="why-desc">Scalable architecture that grows with your business. No rebuilds needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Strip -->
+    <section class="gallery-strip">
+        <div class="gallery-track">
+            <div class="gallery-item"><img src="images/1_Coding_at_Night_Laptop_with_Code.png" alt="Development"></div>
+            <div class="gallery-item"><img src="images/4_Laptop_mockup_with_website_display.png" alt="Website"></div>
+            <div class="gallery-item"><img src="images/6_Ecommerce_Website_UI_Template_Design.png" alt="E-Commerce"></div>
+            <div class="gallery-item"><img src="images/2_Dark_Theme_App_designs_themes_templates.png" alt="App"></div>
+            <div class="gallery-item"><img src="images/7_Modern_Analytics_Dashboard_Interface.png" alt="Dashboard"></div>
+            <div class="gallery-item"><img src="images/3_Brand_Identity_Presentation_27_Exclusive.png" alt="Branding"></div>
+            <div class="gallery-item"><img src="images/8_Dark_laptop_mockup_Premium_PSD.png" alt="Mockup"></div>
+            <div class="gallery-item"><img src="images/10_Dark_Theme_eCommerce_Websites_and.png" alt="Store"></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="gallery-item"><img src="images/1_Coding_at_Night_Laptop_with_Code.png" alt="Development"></div>
+            <div class="gallery-item"><img src="images/4_Laptop_mockup_with_website_display.png" alt="Website"></div>
+            <div class="gallery-item"><img src="images/6_Ecommerce_Website_UI_Template_Design.png" alt="E-Commerce"></div>
+            <div class="gallery-item"><img src="images/2_Dark_Theme_App_designs_themes_templates.png" alt="App"></div>
+            <div class="gallery-item"><img src="images/7_Modern_Analytics_Dashboard_Interface.png" alt="Dashboard"></div>
+            <div class="gallery-item"><img src="images/3_Brand_Identity_Presentation_27_Exclusive.png" alt="Branding"></div>
+            <div class="gallery-item"><img src="images/8_Dark_laptop_mockup_Premium_PSD.png" alt="Mockup"></div>
+            <div class="gallery-item"><img src="images/10_Dark_Theme_eCommerce_Websites_and.png" alt="Store"></div>
+        </div>
+    </section>
+
+    <!-- Services Preview with Images -->
+    <section class="services-preview section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">What We Do</div>
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-desc">Comprehensive digital solutions tailored to elevate your business.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal reveal-delay-1">
+                    <img src="images/1_Coding_at_Night_Laptop_with_Code.png" alt="Software Development" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3 class="service-title">Software Development</h3>
+                        <p class="service-desc">Custom web and mobile applications built with modern technologies. Scalable, secure, and built for performance.</p>
+                        <a href="services/index.html#software" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <img src="images/6_Ecommerce_Website_UI_Template_Design.png" alt="Website & E-Commerce" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fas fa-globe"></i></div>
+                        <h3 class="service-title">Website & E-Commerce</h3>
+                        <p class="service-desc">Stunning, conversion-optimized websites and online stores that turn visitors into loyal customers.</p>
+                        <a href="services/index.html#website" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <img src="images/7_Modern_Analytics_Dashboard_Interface.png" alt="Digital Marketing" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="service-title">Digital Marketing</h3>
+                        <p class="service-desc">Data-driven strategies including SEO, social media, PPC, and content marketing that deliver ROI.</p>
+                        <a href="services/index.html#marketing" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-4">
+                    <img src="images/3_Brand_Identity_Presentation_27_Exclusive.png" alt="Branding" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fas fa-fingerprint"></i></div>
+                        <h3 class="service-title">Branding & Identity</h3>
+                        <p class="service-desc">Complete brand identity systems — logos, guidelines, visual language — that make you unforgettable.</p>
+                        <a href="services/index.html#branding" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-5">
+                    <img src="images/5_1_400_African_American_Photographer.png" alt="Photography" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fas fa-video"></i></div>
+                        <h3 class="service-title">Photography & Video</h3>
+                        <p class="service-desc">Professional photo and video production that tells your brand story with cinematic quality.</p>
+                        <a href="services/index.html#content" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card reveal reveal-delay-6">
+                    <img src="images/4_Three_black_people_black_african.png" alt="Automation" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fas fa-robot"></i></div>
+                        <h3 class="service-title">Automation Systems</h3>
+                        <p class="service-desc">Streamline operations with intelligent automation — CRMs, chatbots, workflows, and integrations.</p>
+                        <a href="services/index.html#automation" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Section (NEW) -->
+    <section class="showcase">
+        <div class="container">
+            <div class="showcase-grid">
+                <div class="showcase-images reveal-left">
+                    <div class="showcase-img-accent"></div>
+                    <img src="images/8_Dark_laptop_mockup_Premium_PSD.png" alt="Our Work" class="showcase-img-main">
+                    <img src="images/2_Dark_Theme_App_designs_themes_templates.png" alt="Mobile App" class="showcase-img-float">
+                </div>
+                <div class="showcase-content reveal-right">
+                    <div class="section-label" style="text-align: left; margin-bottom: 16px;">Our Approach</div>
+                    <h2>Design That Converts.<br>Code That Scales.</h2>
+                    <p>Every project starts with understanding your business goals. We don't just make things look good — we engineer digital experiences that drive measurable results.</p>
+                    <p>From the first wireframe to the final deployment, our process is built around one thing: your success. We track, optimize, and iterate until your metrics tell the story we promised.</p>
+                    <div class="showcase-stats">
+                        <div>
+                            <div class="showcase-stat-number">3x</div>
+                            <div class="showcase-stat-label">Avg. Revenue Increase</div>
+                        </div>
+                        <div>
+                            <div class="showcase-stat-number">80+</div>
+                            <div class="showcase-stat-label">Leads Per Week</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title reveal">Ready to Dominate Your Market?</h2>
+            <p class="cta-desc reveal">Let's build a digital system that generates revenue while you sleep.</p>
+            <div class="reveal">
+                <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20get%20a%20quote%20for%20a%20digital%20solution." class="btn btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Testimonials</div>
+                <h2 class="section-title">What Clients Say</h2>
+                <p class="section-desc">Real results from real businesses we've helped grow.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Techmanic transformed our online presence. Our e-commerce store now generates 3x more revenue than before. The team is responsive and truly understands business growth."</p>
+                    <div class="testimonial-author">
+                        <img src="images/6_Black_Female_Entrepreneur_Using_Laptop.png" alt="Client" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Thandi Molefe</div>
+                            <div class="testimonial-role">Founder, Luxe Fashion</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"The custom CRM they built streamlined our entire sales process. We went from 20 leads a week to 80+. Best investment we've made for our business."</p>
+                    <div class="testimonial-author">
+                        <img src="images/8_Confident_black_male_entrepreneur.png" alt="Client" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Sipho Nkosi</div>
+                            <div class="testimonial-role">CEO, Nova Consulting</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-3">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"From branding to website to photography — Techmanic handled everything. Our brand now looks like a million bucks. Professional, fast, and worth every rand."</p>
+                    <div class="testimonial-author">
+                        <img src="images/10_4_Black_Women_in_Marketing_Who_Inspire.png" alt="Client" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Zanele Dube</div>
+                            <div class="testimonial-role">Director, African Essence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="images/Techmanic Logo white.png" alt="Techmanic">
+                    <p class="footer-brand-text">Premium software and digital solutions that help businesses generate, automate, and scale revenue. Based in Durban, South Africa.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <div class="footer-links">
+                        <a href="services/index.html">Software Development</a>
+                        <a href="services/index.html">Website & E-Commerce</a>
+                        <a href="services/index.html">Digital Marketing</a>
+                        <a href="services/index.html">Branding & Identity</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="about/index.html">About Us</a>
+                        <a href="portfolio/index.html">Portfolio</a>
+                        <a href="pricing/index.html">Pricing</a>
+                        <a href="contact/index.html">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="mailto:info@techmanic.co.za">info@techmanic.co.za</a>
+                        <a href="tel:+27676659966">067 665 9966</a>
+                        <a href="#">Durban, South Africa</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 Techmanic Software and Digital Solutions. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20get%20a%20quote%20for%20a%20digital%20solution." class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <div class="whatsapp-tooltip">Chat with us on WhatsApp</div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Hero Slider
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto-play
+        setInterval(nextSlide, 5000);
+
+        // Dot clicks
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Parallax for slider
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const activeSlide = document.querySelector('.hero-slide.active img');
+            if (activeSlide) {
+                activeSlide.style.transform = `scale(1.1) translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

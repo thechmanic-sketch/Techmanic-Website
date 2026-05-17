@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Techmanic — Life is design because design is life. Premium software and digital solutions agency in Durban, South Africa.">
+    <title>About Us | Techmanic</title>
+    <link rel="icon" type="image/png" href="../images/Techmanic Logo icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .page-header {
+            min-height: 50vh;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--black) 100%);
+            padding-top: 100px;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute; top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+        }
+        .page-header-content { position: relative; z-index: 1; text-align: center; padding: 0 24px; }
+        .page-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700; margin-bottom: 16px;
+        }
+        .page-subtitle {
+            font-size: 1.1rem; color: var(--text-secondary);
+            max-width: 500px; margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+        }
+        .about-image {
+            position: relative; border-radius: 20px;
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%; height: 500px; object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        .about-image:hover img { transform: scale(1.03); }
+        .about-image::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(11,46,30,0.5) 100%);
+            pointer-events: none;
+        }
+        .about-tagline {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 600; line-height: 1.3;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 1rem; line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--card-border);
+        }
+        .about-stat-number {
+            font-family: var(--font-display);
+            font-size: 2rem; font-weight: 700;
+            color: var(--accent-green);
+        }
+        .about-stat-label {
+            font-size: 0.8rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        .values { background: var(--charcoal); }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .value-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+        .value-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0,255,136,0.15);
+        }
+        .value-icon {
+            width: 48px; height: 48px;
+            background: var(--accent-green-dim);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: var(--accent-green);
+            margin: 0 auto 16px;
+        }
+        .value-title {
+            font-family: var(--font-display);
+            font-size: 1rem; font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .value-desc {
+            font-size: 0.85rem; color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .team { background: var(--black); }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .team-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0,255,136,0.15);
+        }
+        .team-card img {
+            width: 100%; height: 260px; object-fit: cover;
+        }
+        .team-info { padding: 24px; }
+        .team-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem; font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .team-role {
+            font-size: 0.85rem; color: var(--accent-green);
+            margin-bottom: 12px;
+        }
+        .team-bio {
+            font-size: 0.85rem; color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 50px; }
+            .values-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-image img { height: 400px; }
+        }
+        @media (max-width: 768px) {
+            .values-grid, .team-grid { grid-template-columns: 1fr; }
+            .about-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <img src="../images/Techmanic Logo.png" alt="Techmanic" class="loading-logo">
+        <div class="loading-bar"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <img src="../images/Techmanic Logo white.png" alt="Techmanic">
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="index.html" class="active">About</a>
+                <a href="../services/index.html">Services</a>
+                <a href="../pricing/index.html">Pricing</a>
+                <a href="../portfolio/index.html">Portfolio</a>
+                <a href="../faq/index.html">FAQ</a>
+                <a href="../contact/index.html" class="nav-cta">Get Quote</a>
+            </div>
+            <div class="mobile-menu-btn"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav">
+        <a href="../index.html">Home</a>
+        <a href="index.html">About</a>
+        <a href="../services/index.html">Services</a>
+        <a href="../pricing/index.html">Pricing</a>
+        <a href="../portfolio/index.html">Portfolio</a>
+        <a href="../faq/index.html">FAQ</a>
+        <a href="../contact/index.html" class="nav-cta">Get Quote</a>
+    </div>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <div class="section-label">About Techmanic</div>
+            <h1 class="page-title">Life is design because design is life.</h1>
+            <p class="page-subtitle">We're a team of developers, designers, and strategists building digital systems that drive real business growth.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal-left">
+                    <img src="../images/4_Three_black_people_black_african.png" alt="Techmanic team">
+                </div>
+                <div class="about-content reveal-right">
+                    <h2 class="about-tagline">We don't just build websites. We build revenue engines.</h2>
+                    <p class="about-text">Techmanic was founded with a simple mission: help South African businesses compete and win in the digital economy. We saw too many businesses with great products but poor digital presence — and we decided to change that.</p>
+                    <p class="about-text">From our base in Durban, we've grown into a full-service digital agency serving clients across South Africa and beyond. Our team combines technical expertise with business acumen to deliver solutions that actually move the needle.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="about-stat-number">150+</div>
+                            <div class="about-stat-label">Projects</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-number">50+</div>
+                            <div class="about-stat-label">Clients</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-number">5+</div>
+                            <div class="about-stat-label">Years</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our DNA</div>
+                <h2 class="section-title">What We Stand For</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card reveal reveal-delay-1">
+                    <div class="value-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="value-title">Results First</h3>
+                    <p class="value-desc">Every project starts with your business goals. We measure success by your revenue growth, not our portfolio.</p>
+                </div>
+                <div class="value-card reveal reveal-delay-2">
+                    <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                    <h3 class="value-title">True Partnership</h3>
+                    <p class="value-desc">We're not vendors — we're partners. Your success is our success, and we act like it.</p>
+                </div>
+                <div class="value-card reveal reveal-delay-3">
+                    <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="value-title">Innovation</h3>
+                    <p class="value-desc">We stay ahead of tech trends so you don't have to. Cutting-edge solutions, proven methods.</p>
+                </div>
+                <div class="value-card reveal reveal-delay-4">
+                    <div class="value-icon"><i class="fas fa-heart"></i></div>
+                    <h3 class="value-title">Passion</h3>
+                    <p class="value-desc">We love what we do. That passion shows in every pixel, every line of code, every strategy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">The Team</div>
+                <h2 class="section-title">Meet The Minds</h2>
+                <p class="section-desc">The people behind your next digital breakthrough.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card reveal reveal-delay-1">
+                    <img src="../images/2_Black_Man_Smile_Portrait_Director.png" alt="Team member">
+                    <div class="team-info">
+                        <h3 class="team-name">Thabo Mthembu</h3>
+                        <div class="team-role">Founder & Lead Developer</div>
+                        <p class="team-bio">Full-stack developer with 8+ years building scalable web applications and e-commerce platforms.</p>
+                    </div>
+                </div>
+                <div class="team-card reveal reveal-delay-2">
+                    <img src="../images/3_11_518_Young_Black_Woman_Coding_Royalty.png" alt="Team member">
+                    <div class="team-info">
+                        <h3 class="team-name">Lerato Khumalo</h3>
+                        <div class="team-role">Creative Director</div>
+                        <p class="team-bio">Brand strategist and UI/UX designer who turns complex ideas into beautiful, intuitive experiences.</p>
+                    </div>
+                </div>
+                <div class="team-card reveal reveal-delay-3">
+                    <img src="../images/8_Confident_black_male_entrepreneur.png" alt="Team member">
+                    <div class="team-info">
+                        <h3 class="team-name">Siyabonga Zulu</h3>
+                        <div class="team-role">Digital Marketing Lead</div>
+                        <p class="team-bio">Data-driven marketer who has generated millions in revenue for clients across industries.</p>
+                    </div>
+                </div>
+                <div class="team-card reveal reveal-delay-4">
+                    <img src="../images/5_1_400_African_American_Photographer.png" alt="Team member">
+                    <div class="team-info">
+                        <h3 class="team-name">Nkosinathi Dlamini</h3>
+                        <div class="team-role">Content Director</div>
+                        <p class="team-bio">Award-winning photographer and videographer capturing brands at their best.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="../images/Techmanic Logo white.png" alt="Techmanic">
+                    <p class="footer-brand-text">Premium software and digital solutions that help businesses generate, automate, and scale revenue.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <div class="footer-links">
+                        <a href="../services/index.html">Software Development</a>
+                        <a href="../services/index.html">Website & E-Commerce</a>
+                        <a href="../services/index.html">Digital Marketing</a>
+                        <a href="../services/index.html">Branding & Identity</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="index.html">About Us</a>
+                        <a href="../portfolio/index.html">Portfolio</a>
+                        <a href="../pricing/index.html">Pricing</a>
+                        <a href="../contact/index.html">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="mailto:info@techmanic.co.za">info@techmanic.co.za</a>
+                        <a href="tel:+27676659966">067 665 9966</a>
+                        <a href="#">Durban, South Africa</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 Techmanic. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="whatsapp-float">
+        <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20get%20a%20quote%20for%20a%20digital%20solution." class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <div class="whatsapp-tooltip">Chat with us on WhatsApp</div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

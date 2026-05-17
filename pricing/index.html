@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Techmanic Pricing — Website packages, Email systems, and Business digital solutions. Transparent pricing for every stage of growth.">
+    <title>Pricing | Techmanic</title>
+    <link rel="icon" type="image/png" href="../images/Techmanic Logo icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .page-header {
+            min-height: 45vh;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--black) 100%);
+            padding-top: 100px;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute; top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+        }
+        .page-header-content { position: relative; z-index: 1; text-align: center; padding: 0 24px; }
+        .page-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700; margin-bottom: 16px;
+        }
+        .page-subtitle {
+            font-size: 1.1rem; color: var(--text-secondary);
+            max-width: 550px; margin: 0 auto;
+        }
+
+        .pricing-category {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .pricing-category:nth-child(odd) { background: var(--black); }
+        .pricing-category:nth-child(even) { background: var(--charcoal); }
+        .category-header {
+            text-align: center; margin-bottom: 50px;
+        }
+        .category-label {
+            display: inline-block;
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--accent-green); margin-bottom: 12px;
+        }
+        .category-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700; margin-bottom: 12px;
+        }
+        .category-desc {
+            font-size: 1rem; color: var(--text-secondary);
+            max-width: 500px; margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            gap: 20px;
+            align-items: stretch;
+        }
+        .pricing-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .pricing-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .pricing-grid-6 { grid-template-columns: repeat(3, 1fr); }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 36px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-bounce);
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: rgba(0,255,136,0.15);
+        }
+        .pricing-card.featured {
+            border-color: var(--accent-green);
+            transform: scale(1.02);
+        }
+        .pricing-card.featured:hover {
+            transform: scale(1.02) translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 50px rgba(0,255,136,0.08);
+        }
+        .pricing-badge {
+            position: absolute; top: 16px; right: 16px;
+            background: var(--accent-green);
+            color: var(--black);
+            font-size: 0.65rem; font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .pricing-tier {
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--text-muted); margin-bottom: 10px;
+        }
+        .pricing-price {
+            font-family: var(--font-display);
+            font-size: 2.6rem; font-weight: 700;
+            margin-bottom: 6px;
+            display: flex; align-items: baseline; gap: 4px;
+        }
+        .pricing-price span {
+            font-size: 0.9rem; font-weight: 400;
+            color: var(--text-muted);
+        }
+        .pricing-price .monthly {
+            font-size: 0.85rem; color: var(--text-muted);
+            margin-left: 4px;
+        }
+        .pricing-desc {
+            font-size: 0.88rem; color: var(--text-secondary);
+            margin-bottom: 24px; line-height: 1.6;
+            min-height: 45px;
+        }
+        .pricing-features {
+            flex: 1; margin-bottom: 24px;
+        }
+        .pricing-feature {
+            display: flex; align-items: flex-start;
+            gap: 10px; padding: 8px 0;
+            font-size: 0.85rem; color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .pricing-feature:last-child { border-bottom: none; }
+        .pricing-feature i {
+            color: var(--accent-green);
+            font-size: 0.7rem; margin-top: 4px;
+            min-width: 14px;
+        }
+        .pricing-btn {
+            width: 100%; padding: 14px;
+            border-radius: 12px;
+            font-size: 0.9rem; font-weight: 600;
+            text-align: center;
+            transition: var(--transition-smooth);
+            display: flex; align-items: center;
+            justify-content: center; gap: 8px;
+        }
+        .pricing-btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-primary);
+        }
+        .pricing-btn-outline:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            background: var(--accent-green-dim);
+        }
+        .pricing-btn-solid {
+            background: var(--accent-green);
+            color: var(--black);
+        }
+        .pricing-btn-solid:hover {
+            box-shadow: 0 8px 25px rgba(0,255,136,0.3);
+            transform: translateY(-2px);
+        }
+
+        .pricing-cta {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-darker) 100%);
+            padding: 80px 0; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .pricing-cta::before {
+            content: '';
+            position: absolute; top: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+        }
+        .pricing-cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700; margin-bottom: 16px;
+            position: relative; z-index: 1;
+        }
+        .pricing-cta-desc {
+            font-size: 1rem; color: var(--text-secondary);
+            max-width: 450px; margin: 0 auto 28px;
+            position: relative; z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .pricing-grid-3, .pricing-grid-4, .pricing-grid-6 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .pricing-grid-3, .pricing-grid-4, .pricing-grid-6 { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: scale(1); }
+            .pricing-card.featured:hover { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <img src="../images/Techmanic Logo.png" alt="Techmanic" class="loading-logo">
+        <div class="loading-bar"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <img src="../images/Techmanic Logo white.png" alt="Techmanic">
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about/index.html">About</a>
+                <a href="../services/index.html">Services</a>
+                <a href="index.html" class="active">Pricing</a>
+                <a href="../portfolio/index.html">Portfolio</a>
+                <a href="../faq/index.html">FAQ</a>
+                <a href="../contact/index.html" class="nav-cta">Get Quote</a>
+            </div>
+            <div class="mobile-menu-btn"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav">
+        <a href="../index.html">Home</a>
+        <a href="../about/index.html">About</a>
+        <a href="../services/index.html">Services</a>
+        <a href="index.html">Pricing</a>
+        <a href="../portfolio/index.html">Portfolio</a>
+        <a href="../faq/index.html">FAQ</a>
+        <a href="../contact/index.html" class="nav-cta">Get Quote</a>
+    </div>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <div class="section-label">Investment</div>
+            <h1 class="page-title">Transparent Pricing</h1>
+            <p class="page-subtitle">No hidden fees. No surprises. Just honest pricing for every stage of your business growth.</p>
+        </div>
+    </section>
+
+    <!-- WEBSITE PACKAGES -->
+    <section class="pricing-category">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-label">Category 1</div>
+                <h2 class="category-title">Website Packages</h2>
+                <p class="category-desc">Fast, professional websites that convert visitors into customers.</p>
+            </div>
+            <div class="pricing-grid pricing-grid-6">
+                <div class="pricing-card reveal reveal-delay-1">
+                    <div class="pricing-tier">Starter</div>
+                    <div class="pricing-price">R1,250</div>
+                    <p class="pricing-desc">Perfect for new businesses needing a quick online presence.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 1 Page Landing Site</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> WhatsApp Integration</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Basic SEO Setup</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Mobile Responsive</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 1 Week Delivery</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Starter%20Landing%20Page%20for%20R1,250." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-2">
+                    <div class="pricing-tier">Basic Business</div>
+                    <div class="pricing-price">R1,690</div>
+                    <p class="pricing-desc">Essential website for small businesses ready to grow.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 3 Pages</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Contact Form</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Basic Branding</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> WhatsApp Integration</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 2 Weeks Delivery</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Basic%20Business%20Site%20for%20R1,690." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <div class="pricing-card featured reveal reveal-delay-3">
+                    <div class="pricing-badge">Popular</div>
+                    <div class="pricing-tier">Growth Website</div>
+                    <div class="pricing-price">R2,190</div>
+                    <p class="pricing-desc">The sweet spot — more pages, better design, lead capture.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 5 Pages</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> SEO Setup</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Lead Capture Form</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Better UI Design</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> WhatsApp Integration</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Growth%20Website%20for%20R2,190." class="pricing-btn pricing-btn-solid" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-1">
+                    <div class="pricing-tier">Business Website</div>
+                    <div class="pricing-price">R3,200</div>
+                    <p class="pricing-desc">Full business site with conversion optimization built in.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 7 Pages</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Conversion Design</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Analytics Setup</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Lead Forms + WhatsApp</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Speed Optimized</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Business%20Website%20for%20R3,200." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-2">
+                    <div class="pricing-tier">E-Commerce Starter</div>
+                    <div class="pricing-price">R3,990</div>
+                    <p class="pricing-desc">Start selling online with a professional store.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Online Store (15 products)</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Payment Gateway</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Cart + Checkout</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Product Setup</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Mobile Optimized</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20E-Commerce%20Starter%20for%20R3,990." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <div class="pricing-card featured reveal reveal-delay-3">
+                    <div class="pricing-badge">Best Value</div>
+                    <div class="pricing-tier">Advanced E-Commerce</div>
+                    <div class="pricing-price">R5,990</div>
+                    <p class="pricing-desc">Full-featured store built for serious online sales.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Unlimited Products</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Full Store System</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Coupons + Discounts</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Inventory Setup</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Conversion Optimization</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Advanced%20E-Commerce%20for%20R5,990." class="pricing-btn pricing-btn-solid" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMAIL SYSTEMS -->
+    <section class="pricing-category">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-label">Category 2</div>
+                <h2 class="category-title">Email Systems</h2>
+                <p class="category-desc">Professional business email with your domain. One-time setup + monthly hosting.</p>
+            </div>
+            <div class="pricing-grid pricing-grid-3">
+                <div class="pricing-card reveal reveal-delay-1">
+                    <div class="pricing-tier">Starter</div>
+                    <div class="pricing-price">R249<span>setup</span></div>
+                    <p class="pricing-desc">Perfect for solo entrepreneurs and small teams.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 1 Business Email</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Your Domain (@yourcompany.co.za)</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 5GB Storage</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Webmail Access</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Spam Protection</div>
+                    </div>
+                    <div style="text-align:center; margin-bottom:16px; font-size:0.85rem; color:var(--text-muted);">
+                        + <span style="color:var(--accent-green); font-weight:600;">R39/month</span> hosting
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Starter%20Email%20System%20(R249%20+%20R39/mo)." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <div class="pricing-card featured reveal reveal-delay-2">
+                    <div class="pricing-badge">Popular</div>
+                    <div class="pricing-tier">Business</div>
+                    <div class="pricing-price">R449<span>setup</span></div>
+                    <p class="pricing-desc">For growing teams needing multiple addresses.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 5 Business Emails</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Your Domain (@yourcompany.co.za)</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 25GB Storage</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Webmail + Outlook</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Advanced Spam Filter</div>
+                    </div>
+                    <div style="text-align:center; margin-bottom:16px; font-size:0.85rem; color:var(--text-muted);">
+                        + <span style="color:var(--accent-green); font-weight:600;">R69/month</span> hosting
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Business%20Email%20System%20(R449%20+%20R69/mo)." class="pricing-btn pricing-btn-solid" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-3">
+                    <div class="pricing-tier">Pro</div>
+                    <div class="pricing-price">R899<span>setup</span></div>
+                    <p class="pricing-desc">Enterprise-grade email for established businesses.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 10+ Business Emails</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Your Domain (@yourcompany.co.za)</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> 50GB Storage</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Full IMAP/POP3</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Priority Support</div>
+                    </div>
+                    <div style="text-align:center; margin-bottom:16px; font-size:0.85rem; color:var(--text-muted);">
+                        + <span style="color:var(--accent-green); font-weight:600;">R99/month</span> hosting
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Pro%20Email%20System%20(R899%20+%20R99/mo)." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUSINESS PACKAGES -->
+    <section class="pricing-category">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-label">Category 3</div>
+                <h2 class="category-title">Business Packages</h2>
+                <p class="category-desc">Complete digital systems for businesses ready to dominate their market.</p>
+            </div>
+            <div class="pricing-grid pricing-grid-4">
+                <div class="pricing-card featured reveal reveal-delay-1">
+                    <div class="pricing-badge">MAIN OFFER</div>
+                    <div class="pricing-tier">Digital Growth System</div>
+                    <div class="pricing-price">R8,500</div>
+                    <p class="pricing-desc">Everything you need to generate, automate, and scale revenue.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Full Brand Identity</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Website OR E-commerce</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> SEO Setup</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Funnel System</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> WhatsApp Business Integration</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Basic Automation</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Analytics Tracking</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Conversion Optimization</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Digital%20Growth%20System%20for%20R8,500." class="pricing-btn pricing-btn-solid" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Get This Package
+                    </a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-2">
+                    <div class="pricing-tier">Business Domination</div>
+                    <div class="pricing-price">R12,500</div>
+                    <p class="pricing-desc">Premium clients only. The full arsenal for market domination.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Full Brand Strategy</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Advanced Website / E-commerce</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Full Funnel System</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Automation Setup</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> SEO Strategy</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Content Structure</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Analytics Dashboard</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Priority Support</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20order%20the%20Business%20Domination%20System%20for%20R12,500." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Get This Package
+                    </a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-3">
+                    <div class="pricing-tier">Custom Software</div>
+                    <div class="pricing-price">From R8,000<span>+</span></div>
+                    <p class="pricing-desc">Bespoke digital systems built for your exact needs.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Booking Systems</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Custom CRMs</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Business Dashboards</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Automation Tools</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Web Applications</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> API Integrations</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Scalable Architecture</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Ongoing Support</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20a%20quote%20for%20Custom%20Software%20Development." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Request Quote
+                    </a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-4">
+                    <div class="pricing-tier">Photography & Video</div>
+                    <div class="pricing-price">R1,200 – R5,000<span>+</span></div>
+                    <p class="pricing-desc">Professional content that elevates your brand.</p>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Corporate Shoots</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Product Photography</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Video Ads</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Social Media Content</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Professional Editing</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Color Grading</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Fast Turnaround</div>
+                        <div class="pricing-feature"><i class="fas fa-check"></i> Usage Rights</div>
+                    </div>
+                    <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20a%20quote%20for%20Photography%20%26%20Video%20Production." class="pricing-btn pricing-btn-outline" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Request Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="pricing-cta">
+        <div class="container">
+            <h2 class="pricing-cta-title reveal">Not Sure Which Package?</h2>
+            <p class="pricing-cta-desc reveal">Chat with us on WhatsApp and we'll recommend the perfect solution for your business.</p>
+            <div class="reveal">
+                <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20need%20help%20choosing%20the%20right%20package%20for%20my%20business." class="btn btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="../images/Techmanic Logo white.png" alt="Techmanic">
+                    <p class="footer-brand-text">Premium software and digital solutions that help businesses generate, automate, and scale revenue.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <div class="footer-links">
+                        <a href="../services/index.html">Software Development</a>
+                        <a href="../services/index.html">Website & E-Commerce</a>
+                        <a href="../services/index.html">Digital Marketing</a>
+                        <a href="../services/index.html">Branding & Identity</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="../about/index.html">About Us</a>
+                        <a href="../portfolio/index.html">Portfolio</a>
+                        <a href="index.html">Pricing</a>
+                        <a href="../contact/index.html">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="mailto:info@techmanic.co.za">info@techmanic.co.za</a>
+                        <a href="tel:+27676659966">067 665 9966</a>
+                        <a href="#">Durban, South Africa</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 Techmanic. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="whatsapp-float">
+        <a href="https://wa.me/27676659966?text=Hi%20Techmanic%2C%20I%20would%20like%20to%20get%20a%20quote%20for%20a%20digital%20solution." class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <div class="whatsapp-tooltip">Chat with us on WhatsApp</div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
